@@ -1,21 +1,38 @@
 # Influur · AI Campaign Generator (concept)
 
-A concept interface for an AI tool that helps brands launch influencer campaigns. You describe the vibe, target or mission in plain language, pick a platform, and the app generates a campaign concept with a matched creator.
+**What if launching an influencer campaign felt like sending one message?** This concept turns the brief, the platform choice and the creator match into a single prompt and a single result screen.
 
-**🔗 Live demo:** [v0-react-influur.vercel.app](https://v0-react-influur.vercel.app)
+**[Open the live demo →](https://v0-react-influur.vercel.app)**  ·  Next.js · React · TypeScript · Tailwind CSS · shadcn/ui · Framer Motion · GSAP
 
-> Independent design-engineering concept inspired by Influur. Not an official Influur product.
+> Independent design-engineering concept inspired by Influur. Not an official Influur product. Iteration 2 lives in **[Influur Pulse](https://github.com/KiranChandY/Influur-Pulse)**.
 
 ---
 
-## ✨ Highlights
+## The problem
 
-- **Prompt-first input.** One AI chat-style box is the whole starting point, so creating a campaign feels as simple as sending a message.
-- **Platform targeting.** Quick chips for Instagram, TikTok, YouTube and X set the context without extra forms.
-- **Motion with purpose.** An animated grid of creator imagery sets the tone on the landing screen, and the result page reveals the generated campaign with scroll-driven motion.
-- **Generated campaign result.** A results view shows the matched creator, campaign visuals and video.
+Setting up an influencer campaign usually means long forms: objectives, audiences, platforms, budgets, creator filters. Brands often know what they want in one sentence ("a playful summer launch for Gen Z on TikTok"), but the tools make them translate that sentence into a dozen fields.
 
-## 🛠 Built with
+## The idea
+
+Let the sentence be the interface. You describe the vibe, target or mission in plain language, tap one platform chip, and get back a campaign concept with a matched creator.
+
+## Design decisions
+
+**One input, one decision, one result.** The landing screen has exactly one primary action. Everything an AI can infer stays out of the form. The only thing you choose explicitly is the platform, because it changes the whole creative.
+
+**Chips instead of a dropdown.** Instagram, TikTok and YouTube are visible at once as chips with brand icons. It's one tap, and you can see the options without opening anything.
+
+**Energy from imagery and motion, not from UI.** An animated grid of creator imagery (GSAP) sets the tone behind a calm, minimal input. The controls stay quiet so the prompt is clearly the thing to do.
+
+**Make the wait feel intentional.** Submitting shows a clear generating state before the result appears, so the jump to a new screen feels like the AI did work, not like a page reload.
+
+**Reveal the result in order.** The result page uses scroll-driven motion to reveal the matched creator first, then the campaign visuals and video. You read it as a story rather than a dashboard.
+
+## Scope
+
+This is a **front-end prototype**. The AI step is simulated with a timed generating state, and the campaign result uses placeholder content. The goal was to design and build the interaction model, not the model behind it. Wiring it to an LLM with structured output is the natural next step.
+
+## Built with
 
 | Area | Tools |
 |---|---|
@@ -24,21 +41,21 @@ A concept interface for an AI tool that helps brands launch influencer campaigns
 | Motion | Framer Motion, GSAP |
 | Prototyping | v0, deployed on Vercel |
 
-## 📁 Structure
+## Structure
 
 ```
 app/
-  page.tsx            # prompt + platform selection
-  result/page.tsx     # generated campaign view
+  page.tsx              # prompt + platform selection
+  result/page.tsx       # generated campaign view
 components/
-  animated-ai-chat.tsx  # AI prompt input
+  animated-ai-chat.tsx  # AI prompt input, command suggestions, generating state
   GridMotion.tsx        # animated creator grid background
   StarBorder.tsx        # animated border accent
   menu-bar.tsx          # top navigation
   card/                 # result cards and grid
 ```
 
-## 🚀 Run locally
+## Run locally
 
 ```bash
 pnpm install
@@ -46,10 +63,10 @@ pnpm dev
 # open http://localhost:3000
 ```
 
-## 🧠 Design notes
+## What I learned → what changed in v2
 
-The goal was to make a powerful AI workflow feel effortless: one input, one decision (platform), one clear result. Visual energy comes from motion and imagery instead of extra UI, keeping the interface itself calm.
+Looking back at the v1 flow, one gap stood out: a brand sees a creative it likes but still can't tell **whether it's worth the money**. [Influur Pulse](https://github.com/KiranChandY/Influur-Pulse) adds audience targeting and expected reach, engagement and budget right next to the creative.
 
 ---
 
-Designed and built by **[Kiran Chand Yellamelli](https://github.com/KiranChandY)** · [Portfolio](https://kiranchandy.framer.website) · [LinkedIn](https://www.linkedin.com/in/kiran-chandy/)
+Designed and built by **[Kiran Chand Yellamelli](https://github.com/KiranChandY)**, design engineer · [Portfolio](https://kiranchandy.framer.website) · [LinkedIn](https://www.linkedin.com/in/kiran-chandy/)
